@@ -1,6 +1,6 @@
 # Постоянный HTTPS-хост Spot4u
 
-Временный `trycloudflare.com` нужен только для preview. Для постоянной установки PWA на iPhone используйте один домен с Caddy: Web и `/api` будут на одном origin, поэтому CORS не нужен, а PostgreSQL останется внутри Docker-сети.
+Временный `trycloudflare.com` нужен только для preview. Для постоянной установки PWA на iPhone используйте один домен с Caddy: Web и `/api` будут на одном origin, PostgreSQL останется внутри Docker-сети.
 
 ## Что нужно
 
@@ -12,7 +12,7 @@
 ## Запуск
 
 ```bash
-git clone https://github.com/ashromanov/spot4u.git
+git clone https://github.com/{user_name}/spot4u.git
 cd spot4u
 docker compose up --build -d
 python3 scripts/build_web.py
@@ -43,7 +43,7 @@ curl https://spot4u.example.com/health
 python3 scripts/verify_backend.py
 ```
 
-`SPOT4U_API_URL` по умолчанию использует `/`, поэтому мобильные клиенты обращаются к API на том же домене. `index.html` и bootstrap получают `no-cache`, hashed-ассеты — `max-age=31536000, immutable`.
+`SPOT4U_API_URL` по умолчанию использует `/`, поэтому мобильные клиенты обращаются к API на том же домене. `index.html` и bootstrap получают `no-cache`, hashed-ассеты - `max-age=31536000, immutable`.
 
 ## Обновление
 
@@ -61,7 +61,6 @@ systemctl restart spot4u-preview
 
 1. Откройте `https://spot4u.example.com` в Safari.
 2. Дождитесь первой загрузки и установки Service Worker.
-3. Выберите «Поделиться» → «На экран “Домой”».
+3. Выберите «Поделиться» - «На экран “Домой”».
 4. Запустите Spot4u с иконки. Новый поиск требует сеть, сохранённая оболочка открывается и offline.
 
-Quick tunnel можно остановить после проверки постоянного домена.
